@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: team-board
+  namespace: argocd
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/sosoo208/ops-deploy-charts.git
+    path: charts/team-board
+    targetRevision: main
+    helm:
+      valueFiles:
+      - values-prod.yaml
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: team-board
+
+  syncPolicy:
+    syncOptions:
+    - CreateNamespace=true
+    automated:
+      selfHeal: true
+      prune: true

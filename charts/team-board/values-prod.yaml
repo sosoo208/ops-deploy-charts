@@ -1,0 +1,20 @@
+image:
+  tag: "1.2.0"
+
+replicaCount: 3
+
+ingress:
+  host: app.example.com
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 512Mi
+  limits:
+    cpu: 2000m
+    memory: 2Gi
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 20
